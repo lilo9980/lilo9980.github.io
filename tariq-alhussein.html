@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طريق الحسين عليه السلام</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0a0a;
+    --bg-soft: #121110;
+    --gold: #c9a14f;
+    --gold-bright: #e8c878;
+    --maroon: #6b1418;
+    --cream: #f3ede0;
+    --cream-dim: #c9c1b0;
+    --line: rgba(201,161,79,0.18);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Noto Naskh Arabic', serif;
+    line-height:1.9;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Amiri', serif;
+    font-weight:700;
+  }
+
+  /* ===== Progress Line (Signature element) ===== */
+  .progress-rail{
+    position:fixed;
+    top:0; right:0;
+    width:3px;
+    height:100%;
+    background:linear-gradient(to bottom, transparent, var(--line) 10%, var(--line) 90%, transparent);
+    z-index:100;
+  }
+  .progress-fill{
+    width:100%;
+    height:0%;
+    background:linear-gradient(to bottom, var(--gold-bright), var(--maroon));
+    box-shadow:0 0 12px 1px rgba(201,161,79,0.6);
+    transition:height 0.1s linear;
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+    padding:2rem 1.5rem;
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(201,161,79,0.08), transparent 60%),
+      radial-gradient(ellipse at 50% 100%, rgba(107,20,24,0.12), transparent 50%),
+      var(--bg);
+    overflow:hidden;
+  }
+
+  .stars{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+  }
+  .star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:var(--gold-bright);
+    border-radius:50%;
+    opacity:0.6;
+    animation:twinkle 4s infinite ease-in-out;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:0.15; transform:scale(1);}
+    50%{opacity:0.9; transform:scale(1.6);}
+  }
+
+  .hero-eyebrow{
+    font-size:0.95rem;
+    letter-spacing:0.15em;
+    color:var(--gold);
+    margin-bottom:1.5rem;
+    opacity:0.9;
+  }
+
+  .hero-title{
+    font-size:clamp(2.6rem, 7vw, 5.5rem);
+    color:var(--cream);
+    line-height:1.25;
+    margin-bottom:0.5rem;
+    text-shadow:0 0 40px rgba(201,161,79,0.25);
+  }
+  .hero-title .accent{
+    color:var(--gold-bright);
+    display:block;
+    font-size:clamp(1.8rem, 4.5vw, 3rem);
+    margin-top:0.4rem;
+  }
+
+  .hero-sub{
+    max-width:640px;
+    color:var(--cream-dim);
+    font-size:1.15rem;
+    margin-top:2rem;
+    line-height:2;
+  }
+
+  .hero-divider{
+    width:1px;
+    height:70px;
+    background:linear-gradient(to bottom, var(--gold), transparent);
+    margin-top:3rem;
+  }
+
+  .scroll-hint{
+    margin-top:1rem;
+    font-size:0.85rem;
+    color:var(--cream-dim);
+    opacity:0.6;
+    letter-spacing:0.05em;
+  }
+
+  /* ===== Sections shared ===== */
+  section{
+    padding:7rem 1.5rem;
+    max-width:920px;
+    margin:0 auto;
+    position:relative;
+  }
+
+  .section-eyebrow{
+    color:var(--gold);
+    font-size:0.9rem;
+    letter-spacing:0.1em;
+    margin-bottom:0.8rem;
+    display:flex;
+    align-items:center;
+    gap:0.8rem;
+  }
+  .section-eyebrow::before{
+    content:'';
+    width:28px;
+    height:1px;
+    background:var(--gold);
+  }
+
+  .section-title{
+    font-size:clamp(1.9rem, 4vw, 2.8rem);
+    color:var(--cream);
+    margin-bottom:2.5rem;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    .star{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ===== Lineage (نسبه) ===== */
+  .lineage{
+    background:var(--bg-soft);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+
+  .lineage-chain{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    margin-top:1rem;
+  }
+
+  .lineage-node{
+    display:flex;
+    align-items:center;
+    gap:1.5rem;
+    padding:1.1rem 0;
+    position:relative;
+  }
+  .lineage-node:not(:last-child)::after{
+    content:'';
+    position:absolute;
+    right:13px;
+    bottom:-2px;
+    width:1px;
+    height:1.1rem;
+    background:linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .lineage-dot{
+    flex-shrink:0;
+    width:27px;
+    height:27px;
+    border-radius:50%;
+    border:1px solid var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--bg);
+  }
+  .lineage-dot::before{
+    content:'';
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--gold-bright);
+  }
+  .lineage-node.highlight .lineage-dot{
+    border-color:var(--gold-bright);
+    box-shadow:0 0 16px rgba(232,200,120,0.5);
+  }
+  .lineage-node.highlight .lineage-dot::before{
+    background:var(--maroon);
+    box-shadow:0 0 8px rgba(107,20,24,0.8);
+  }
+
+  .lineage-text strong{
+    color:var(--cream);
+    font-family:'Amiri', serif;
+    font-size:1.25rem;
+    display:block;
+  }
+  .lineage-node.highlight .lineage-text strong{
+    color:var(--gold-bright);
+    font-size:1.5rem;
+  }
+  .lineage-text span{
+    color:var(--cream-dim);
+    font-size:0.95rem;
+  }
+
+  /* ===== Life Timeline (حياته) ===== */
+  .timeline{
+    position:relative;
+  }
+  .timeline-track{
+    position:relative;
+    padding-right:2rem;
+    margin-top:1rem;
+  }
+  .timeline-track::before{
+    content:'';
+    position:absolute;
+    right:7px;
+    top:0.4rem;
+    bottom:0.4rem;
+    width:1px;
+    background:linear-gradient(to bottom, var(--gold) 0%, var(--line) 90%, transparent);
+  }
+
+  .tl-item{
+    position:relative;
+    padding-bottom:2.6rem;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:'';
+    position:absolute;
+    right:-2rem;
+    top:0.35rem;
+    width:15px;
+    height:15px;
+    border-radius:50%;
+    background:var(--bg);
+    border:2px solid var(--gold);
+  }
+  .tl-year{
+    color:var(--gold-bright);
+    font-family:'Amiri', serif;
+    font-size:1.15rem;
+    font-weight:700;
+    margin-bottom:0.4rem;
+  }
+  .tl-body strong{
+    color:var(--cream);
+    display:block;
+    margin-bottom:0.3rem;
+    font-size:1.1rem;
+  }
+  .tl-body p{
+    color:var(--cream-dim);
+    font-size:1rem;
+  }
+
+  /* ===== Goal Cards (هدفه) ===== */
+  .goals{
+    background:var(--bg-soft);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .goals-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1.5px;
+    margin-top:1rem;
+    border:1px solid var(--line);
+  }
+  .goal-card{
+    background:var(--bg);
+    padding:2.2rem 1.8rem;
+    border:1px solid transparent;
+    transition:background 0.3s ease, border-color 0.3s ease;
+  }
+  .goal-card:hover{
+    background:rgba(201,161,79,0.04);
+    border-color:var(--line);
+  }
+  .goal-mark{
+    color:var(--gold);
+    font-family:'Amiri', serif;
+    font-size:0.95rem;
+    margin-bottom:1rem;
+    opacity:0.85;
+  }
+  .goal-card h3{
+    color:var(--cream);
+    font-size:1.3rem;
+    margin-bottom:0.7rem;
+  }
+  .goal-card p{
+    color:var(--cream-dim);
+    font-size:0.98rem;
+  }
+
+  @media (max-width:640px){
+    .goals-grid{grid-template-columns:1fr;}
+  }
+
+  /* ===== Quotes (من كلامه) ===== */
+  .quotes-list{
+    display:flex;
+    flex-direction:column;
+    gap:2.2rem;
+    margin-top:1rem;
+  }
+  .quote-card{
+    border-right:2px solid var(--gold);
+    padding:0.3rem 1.8rem 0.3rem 0.5rem;
+    position:relative;
+  }
+  .quote-mark{
+    font-family:'Amiri', serif;
+    color:var(--gold);
+    font-size:2.4rem;
+    line-height:0.5;
+    display:block;
+    margin-bottom:0.4rem;
+    opacity:0.7;
+  }
+  .quote-card p{
+    font-family:'Amiri', serif;
+    font-size:1.3rem;
+    color:var(--cream);
+    line-height:1.85;
+  }
+  .quote-card span{
+    display:block;
+    margin-top:0.6rem;
+    color:var(--cream-dim);
+    font-size:0.9rem;
+  }
+
+  /* ===== Karbala (واقعة الطف) ===== */
+  .karbala{
+    background:
+      linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 100%);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .karbala-grid{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    margin-top:1rem;
+  }
+  .kb-item{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:1.5rem;
+    padding:1.6rem 0;
+    border-bottom:1px solid var(--line);
+    align-items:start;
+  }
+  .kb-item:last-child{border-bottom:none;}
+  .kb-day{
+    color:var(--maroon);
+    font-family:'Amiri', serif;
+    font-weight:700;
+    font-size:1.05rem;
+    padding-top:0.2rem;
+  }
+  .kb-item h3{
+    color:var(--cream);
+    font-size:1.15rem;
+    margin-bottom:0.4rem;
+  }
+  .kb-item p{
+    color:var(--cream-dim);
+    font-size:0.98rem;
+  }
+  @media (max-width:560px){
+    .kb-item{grid-template-columns:1fr; gap:0.4rem;}
+  }
+
+  /* ===== Adab (آداب أهل البيت) ===== */
+  .adab-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1.2rem;
+    margin-top:1rem;
+  }
+  .adab-card{
+    background:var(--bg-soft);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:1.8rem 1.4rem;
+    text-align:center;
+  }
+  .adab-num{
+    color:var(--gold);
+    font-family:'Amiri', serif;
+    font-size:1.6rem;
+    margin-bottom:0.8rem;
+  }
+  .adab-card h3{
+    color:var(--cream);
+    font-size:1.1rem;
+    margin-bottom:0.6rem;
+  }
+  .adab-card p{
+    color:var(--cream-dim);
+    font-size:0.92rem;
+  }
+  @media (max-width:720px){
+    .adab-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:480px){
+    .adab-grid{grid-template-columns:1fr;}
+  }
+
+  /* ===== Footer ===== */
+  footer{
+    text-align:center;
+    padding:4rem 1.5rem 3rem;
+    color:var(--cream-dim);
+    font-size:0.9rem;
+    border-top:1px solid var(--line);
+  }
+  footer .salam{
+    color:var(--gold);
+    font-family:'Amiri', serif;
+    font-size:1.2rem;
+    margin-bottom:0.8rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="stars" id="starsContainer"></div>
+  <div class="hero-eyebrow">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيم</div>
+  <h1 class="hero-title">
+    طريق الحسين
+    <span class="accent">عليه السلام</span>
+  </h1>
+  <p class="hero-sub">
+    سيرةٌ في النور، ونهضةٌ في الكرامة، ودرسٌ خالدٌ في معنى أن يقف الإنسان وحيدًا في وجه الباطل، ليبقى اسمه مصباحًا يُستضاء به إلى يوم الدين.
+  </p>
+  <div class="hero-divider"></div>
+  <div class="scroll-hint">انزل لتقرأ السيرة ↓</div>
+</header>
+
+<!-- ===== النسب الشريف ===== -->
+<section class="lineage reveal">
+  <div class="section-eyebrow">الأصل والمحتد</div>
+  <h2 class="section-title">نسبه الشريف</h2>
+  <p style="color:var(--cream-dim); margin-bottom:2.5rem;">
+    هو سبط رسول الله صلى الله عليه وآله وسلم، وريحانته من الدنيا، ولد في بيتٍ جمع بين النبوة والإمامة، فحمل من النور ما لم يحمله أحد من أبناء زمانه.
+  </p>
+  <div class="lineage-chain">
+    <div class="lineage-node">
+      <div class="lineage-dot"></div>
+      <div class="lineage-text">
+        <strong>رسول الله محمد ﷺ</strong>
+        <span>خاتم الأنبياء والمرسلين، جده صلى الله عليه وآله</span>
+      </div>
+    </div>
+    <div class="lineage-node">
+      <div class="lineage-dot"></div>
+      <div class="lineage-text">
+        <strong>الإمام علي بن أبي طالب عليه السلام</strong>
+        <span>أبوه، أمير المؤمنين وباب مدينة العلم</span>
+      </div>
+    </div>
+    <div class="lineage-node">
+      <div class="lineage-dot"></div>
+      <div class="lineage-text">
+        <strong>السيدة فاطمة الزهراء عليها السلام</strong>
+        <span>أمه، بنت رسول الله وسيدة نساء العالمين</span>
+      </div>
+    </div>
+    <div class="lineage-node highlight">
+      <div class="lineage-dot"></div>
+      <div class="lineage-text">
+        <strong>الإمام الحسين عليه السلام</strong>
+        <span>ولد في المدينة المنورة، الثالث من شعبان، سنة 4 للهجرة</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== حياته ===== -->
+<section class="timeline reveal">
+  <div class="section-eyebrow">من المهد إلى كربلاء</div>
+  <h2 class="section-title">حياته عليه السلام</h2>
+  <div class="timeline-track">
+
+    <div class="tl-item">
+      <div class="tl-year">3 هـ / 4 هـ</div>
+      <div class="tl-body">
+        <strong>الولادة في المدينة المنورة</strong>
+        <p>وُلد الحسين عليه السلام في الثالث من شعبان، ففرح به رسول الله ﷺ، وأذّن في أذنه، وسمّاه "حسينًا"، وكان من أحب الناس إلى قلب جده.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">الطفولة</div>
+      <div class="tl-body">
+        <strong>في حِجر النبوة</strong>
+        <p>نشأ في بيت النبوة، يحمله رسول الله ﷺ على عاتقه، ويقول فيه وفي أخيه الحسن: "هما ريحانتاي من الدنيا"، فتربى على القرآن والأخلاق منذ نعومة أصابعه.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">11 هـ</div>
+      <div class="tl-body">
+        <strong>وفاة جده رسول الله ﷺ</strong>
+        <p>فقد الحسين جده وهو في السابعة من عمره، ليبدأ مرحلة جديدة من حياته إلى جانب أبيه الإمام علي وأمه فاطمة الزهراء عليهما السلام.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">11 هـ</div>
+      <div class="tl-body">
+        <strong>رحيل السيدة الزهراء عليها السلام</strong>
+        <p>لم تطل الفترة حتى فقد أمه الزهراء، فكان لهذا الفقد المبكر أثر عميق في تكوين شخصيته القائمة على الصبر والثبات.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">40 هـ</div>
+      <div class="tl-body">
+        <strong>شهادة أبيه الإمام علي عليه السلام</strong>
+        <p>استُشهد أبوه أمير المؤمنين في الكوفة، فآلت بعده الإمامة إلى أخيه الحسن عليه السلام، وكان الحسين سندًا وعونًا لأخيه في تلك المرحلة العصيبة.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">50 هـ</div>
+      <div class="tl-body">
+        <strong>شهادة أخيه الإمام الحسن عليه السلام</strong>
+        <p>بعد استشهاد الحسن مسمومًا، آلت الإمامة إلى الحسين عليه السلام، فحمل أمانة القيادة والمرجعية الدينية للأمة في ظل حكم بني أمية.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">60 هـ</div>
+      <div class="tl-body">
+        <strong>رفض بيعة يزيد</strong>
+        <p>لما طُلب من الحسين أن يبايع يزيد بن معاوية، رفض ذلك بكل وضوح، إذ رأى في بيعته انحرافًا عن نهج الإسلام الصحيح، فاختار طريق الرفض الواعي بدل الخضوع للظلم.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-year">61 هـ / محرم</div>
+      <div class="tl-body">
+        <strong>الخروج إلى كربلاء والشهادة</strong>
+        <p>خرج من مكة متوجهًا نحو الكوفة تلبيةً لرسائل أهلها، فحوصر في كربلاء، واستُشهد يوم عاشوراء (العاشر من محرم) سنة 61 للهجرة، مع أهل بيته وأصحابه، في واقعةٍ غيّرت مجرى التاريخ الإسلامي.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== هدفه ونهضته ===== -->
+<section class="goals reveal">
+  <div class="section-eyebrow">لماذا خرج عليه السلام</div>
+  <h2 class="section-title">هدفه ونهضته</h2>
+  <p style="color:var(--cream-dim); margin-bottom:2.5rem;">
+    لم تكن نهضة الحسين عليه السلام بحثًا عن سلطة أو ملك، بل كانت صرخة إصلاح أعلنها بنفسه في خطابه المشهور: "إني لم أخرج بطرًا ولا أشرًا، ولا ظالمًا ولا مفسدًا، وإنما خرجت لطلب الإصلاح في أمة جدي".
+  </p>
+  <div class="goals-grid">
+    <div class="goal-card">
+      <div class="goal-mark">الأمر بالمعروف</div>
+      <h3>إحياء الدين</h3>
+      <p>دعا إلى إحياء سنة جده رسول الله ﷺ بعد أن طُمست معالم الحق في زمن الانحراف، وأعاد للأمة معنى الدين الصحيح بعيدًا عن التحريف.</p>
+    </div>
+    <div class="goal-card">
+      <div class="goal-mark">النهي عن المنكر</div>
+      <h3>رفض الظلم</h3>
+      <p>وقف بوجه الفساد والاستبداد الذي مارسه الحكم الأموي، رافضًا أن يبايع حاكمًا ظالمًا حتى لو كلّفه ذلك حياته وحياة أهل بيته.</p>
+    </div>
+    <div class="goal-card">
+      <div class="goal-mark">السيرة النبوية</div>
+      <h3>السير بنهج جده وأبيه</h3>
+      <p>أعلن أنه يسير بسيرة جده محمد ﷺ وأبيه علي عليه السلام، متمسكًا بنفس المبادئ التي قام عليها الإسلام من عدل ومساواة وكرامة الإنسان.</p>
+    </div>
+    <div class="goal-card">
+      <div class="goal-mark">عزة الكرامة</div>
+      <h3>الموت قبل الذل</h3>
+      <p>جسّد في موقفه معنى الكرامة الإنسانية، حين اختار الشهادة عزيزًا على أن يحيا تحت راية الظلم، فصارت كلمته "هيهات منا الذلة" منهجًا خالدًا للأحرار.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== من كلامه ===== -->
+<section class="quotes reveal">
+  <div class="section-eyebrow">كلمات خالدة</div>
+  <h2 class="section-title">من كلامه عليه السلام</h2>
+  <div class="quotes-list">
+    <div class="quote-card">
+      <span class="quote-mark">"</span>
+      <p>الناس عبيد الدنيا، والدين لَعِقٌ على ألسنتهم، يحوطونه ما درّت معايشهم، فإذا مُحّصوا بالبلاء قلّ الديّانون.</p>
+    </div>
+    <div class="quote-card">
+      <span class="quote-mark">"</span>
+      <p>إني لم أخرج بطرًا ولا أشرًا، ولا ظالمًا ولا مفسدًا، وإنما خرجت لطلب الإصلاح في أمة جدي محمد ﷺ، أريد أن آمر بالمعروف وأنهى عن المنكر.</p>
+    </div>
+    <div class="quote-card">
+      <span class="quote-mark">"</span>
+      <p>هيهات منا الذلة، يأبى الله ذلك لنا ورسوله والمؤمنون.</p>
+    </div>
+    <div class="quote-card">
+      <span class="quote-mark">"</span>
+      <p>إن كان دين محمد لم يستقم إلا بقتلي، يا سيوف خذيني.</p>
+    </div>
+    <div class="quote-card">
+      <span class="quote-mark">"</span>
+      <p>ألا ترون أن الحق لا يُعمل به، وأن الباطل لا يُتناهى عنه، ليرغب المؤمن في لقاء الله محقًا.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== واقعة الطف ===== -->
+<section class="karbala reveal">
+  <div class="section-eyebrow">العاشر من محرم، سنة 61 هـ</div>
+  <h2 class="section-title">واقعة الطف</h2>
+  <p style="color:var(--cream-dim); margin-bottom:1rem;">
+    أبرز محطات الأيام التي سبقت يوم عاشوراء وما جرى فيه، كما توارثتها كتب السيرة والمقاتل.
+  </p>
+  <div class="karbala-grid">
+    <div class="kb-item">
+      <div class="kb-day">2 محرم</div>
+      <div>
+        <h3>الوصول إلى كربلاء</h3>
+        <p>نزل الحسين عليه السلام وأهل بيته وأصحابه في أرض كربلاء، بعد رحلة طويلة من مكة المكرمة، علمًا منه بما ستؤول إليه الأحداث.</p>
+      </div>
+    </div>
+    <div class="kb-item">
+      <div class="kb-day">3 - 6 محرم</div>
+      <div>
+        <h3>الحصار</h3>
+        <p>فرض جيش ابن سعد الحصار على معسكر الحسين، وقُطع عنهم الماء، في محاولة للضغط عليه ليبايع يزيد، فلم يلِن ولم يساوم.</p>
+      </div>
+    </div>
+    <div class="kb-item">
+      <div class="kb-day">9 محرم</div>
+      <div>
+        <h3>ليلة العاشر</h3>
+        <p>خطب الحسين في أصحابه، وأحلّهم من بيعته، وأخبرهم أن القوم لا يريدون إلا قتله، فاختار من بقي معه الثبات حتى النهاية.</p>
+      </div>
+    </div>
+    <div class="kb-item">
+      <div class="kb-day">10 محرم</div>
+      <div>
+        <h3>يوم عاشوراء</h3>
+        <p>دارت المعركة غير المتكافئة بين عدد قليل من الأصحاب وأهل البيت، وجيش كبير، واستُشهد الأصحاب والأنصار واحدًا تلو الآخر دفاعًا عن الحسين.</p>
+      </div>
+    </div>
+    <div class="kb-item">
+      <div class="kb-day">عصر العاشر</div>
+      <div>
+        <h3>شهادة الحسين عليه السلام</h3>
+        <p>استُشهد الحسين عليه السلام بعد أن قاتل قتالًا عظيمًا، فسطّر بدمه أبلغ درس في التاريخ على معنى الثبات على المبدأ ورفض الظلم إلى آخر نفس.</p>
+      </div>
+    </div>
+    <div class="kb-item">
+      <div class="kb-day">بعد الواقعة</div>
+      <div>
+        <h3>سبي أهل البيت</h3>
+        <p>أُخذ الناجون من أهل البيت، وعلى رأسهم السيدة زينب عليها السلام، أسرى إلى الكوفة ثم الشام، فحملوا رسالة كربلاء وأوصلوها إلى الأمة بكلمات لا تُنسى.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== آداب أهل البيت ===== -->
+<section class="adab reveal">
+  <div class="section-eyebrow">نهج وسلوك</div>
+  <h2 class="section-title">آداب أهل البيت عليهم السلام</h2>
+  <div class="adab-grid">
+    <div class="adab-card">
+      <div class="adab-num">١</div>
+      <h3>الصدق</h3>
+      <p>التمسك بالصدق في القول والفعل في كل الأحوال، ولو كان فيه مشقة على النفس.</p>
+    </div>
+    <div class="adab-card">
+      <div class="adab-num">٢</div>
+      <h3>الصبر</h3>
+      <p>الثبات عند البلاء، والاحتساب عند المصيبة، كما ظهر جليًا في صبر أهل البيت يوم الطف.</p>
+    </div>
+    <div class="adab-card">
+      <div class="adab-num">٣</div>
+      <h3>العدل</h3>
+      <p>إعطاء كل ذي حق حقه، ورفض الظلم سواء وقع على النفس أو على الآخرين.</p>
+    </div>
+    <div class="adab-card">
+      <div class="adab-num">٤</div>
+      <h3>الكرم والإيثار</h3>
+      <p>تقديم حاجة الآخرين على حاجة النفس، وهو ما تجلى في مواقف أهل البيت مع الفقراء والمحتاجين.</p>
+    </div>
+    <div class="adab-card">
+      <div class="adab-num">٥</div>
+      <h3>صلة الرحم</h3>
+      <p>الحفاظ على روابط الأسرة والقرابة، وعدم قطعها مهما كانت الظروف.</p>
+    </div>
+    <div class="adab-card">
+      <div class="adab-num">٦</div>
+      <h3>عزة النفس</h3>
+      <p>رفض الذل والمهانة، والثبات على الكرامة الإنسانية حتى في أصعب اللحظات.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="salam">السلام عليك يا أبا عبد الله</div>
+  <p>هذه صفحة تعريفية مبسطة عن سيرة الإمام الحسين عليه السلام، نهضته، وواقعة الطف، أُعدّت كاستذكار له خلال شهر محرم.</p>
+</footer>
+
+<script>
+  // توليد نجوم عشوائية في الهيرو
+  const starsContainer = document.getElementById('starsContainer');
+  for(let i=0;i<60;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    s.style.top = Math.random()*100+'%';
+    s.style.left = Math.random()*100+'%';
+    s.style.animationDelay = (Math.random()*4)+'s';
+    starsContainer.appendChild(s);
+  }
+
+  // شريط التقدم
+  const progressFill = document.getElementById('progressFill');
+  function updateProgress(){
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop)/(h.scrollHeight - h.clientHeight)*100;
+    progressFill.style.height = scrolled+'%';
+  }
+  window.addEventListener('scroll', updateProgress);
+
+  // reveal on scroll
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('in');
+    });
+  },{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
